@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muddassir Tool Hub</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Welcome Splash Screen -->
+    <div id="splash-screen">
+        <div class="splash-content">
+            <h1 class="welcome-text">Welcome to My Tool</h1>
+            <div id="goku-pic" class="goku-image"></div>
+            <div class="loading-text">Loading Amazing Features...</div>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Logo -->
+    <div class="logo-container">
+        <i class="fas fa-crown"></i>
+    </div>
+
+    <!-- Main Application -->
+    <div class="container mt-4" id="main-app" style="display: none;">
+        <!-- Header -->
+        <div class="header">
+            <h1><i class="fas fa-bolt"></i> MUDDASSIR TOOL HUB <i class="fas fa-bolt"></i></h1>
+            <p class="subtitle">The Ultimate Facebook Automation Suite</p>
+        </div>
+
+        <!-- Animated Background -->
+        <div class="animated-bg" id="image-slider"></div>
+
+        <!-- Stats Bar -->
+        <div class="stats-bar">
+            <div class="row text-center">
+                <div class="col-md-3">
+                    <i class="fas fa-users"></i> Visitors: <span id="visitor-count" class="stat-number">1247</span>
+                </div>
+                <div class="col-md-3">
+                    <i class="fas fa-clock"></i> Uptime: <span id="uptime-days" class="stat-number">365</span> Days
+                </div>
+                <div class="col-md-3">
+                    <i class="fas fa-server"></i> Status: <span class="stat-number status-online">ONLINE</span>
+                </div>
+                <div class="col-md-3">
+                    <i class="fas fa-shield-alt"></i> Security: <span class="stat-number status-active">ACTIVE</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <ul class="nav nav-pills nav-fill mb-4" id="myTab" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="token-checker-tab" data-bs-toggle="tab" data-bs-target="#token-checker" type="button">
+                    <i class="fas fa-key"></i> Token Checker
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="post-fetcher-tab" data-bs-toggle="tab" data-bs-target="#post-fetcher" type="button">
+                    <i class="fas fa-download"></i> Post Fetcher
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="group-fetcher-tab" data-bs-toggle="tab" data-bs-target="#group-fetcher" type="button">
+                    <i class="fas fa-users"></i> Group UID
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="convo-loader-tab" data-bs-toggle="tab" data-bs-target="#convo-loader" type="button">
+                    <i class="fas fa-comments"></i> Convo Loader
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="post-loader-tab" data-bs-toggle="tab" data-bs-target="#post-loader" type="button">
+                    <i class="fas fa-paper-plane"></i> Post Loader
+                </button>
+            </li>
+        </ul>
+
+        <!-- Tab Content -->
+        <div class="tab-content" id="myTabContent">
+            <!-- Token Checker -->
+            <div class="tab-pane fade show active" id="token-checker" role="tabpanel">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title"><i class="fas fa-key"></i> Facebook Token Checker</h5>
+                        <p class="text-muted">Verify your Facebook access token and get account information</p>
+                        <form id="token-form">
+                            <div class="mb-3">
+                                <label class="form-label">Access Token</label>
+                                <input type="text" id="token-input" class="form-control" placeholder="Enter your Facebook access token" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">
+                                <i class="fas fa-search"></i> Check Token
+                            </button>
+                        </form>
+                        <div id="token-result" class="mt-3"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Post Fetcher -->
+            <div class="tab-pane fade" id="post-fetcher" role="tabpanel">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title"><i class="fas fa-download"></i> Facebook Post Fetcher</h5>
+                        <p class="text-muted">Get all posts from any Facebook ID using token</p>
+                        <form id="post-fetch-form">
+                            <div class="mb-3">
+                                <label class="form-label">Access Token</label>
+                                <input type="text" id="post-token" class="form-control" placeholder="Enter access token" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Facebook User ID</label>
+                                <input type="text" id="user-id" class="form-control" placeholder="Enter Facebook User ID" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Number of Posts</label>
+                                <select id="post-limit" class="form-control">
+                                    <option value="10">10 Posts</option>
+                                    <option value="25">25 Posts</option>
+                                    <option value="50">50 Posts</option>
+                                    <option value="100">100 Posts</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">
+                                <i class="fas fa-download"></i> Fetch Posts
+                            </button>
+                        </form>
+                        <div id="post-result" class="mt-3"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Group UID Fetcher -->
+            <div class="tab-pane fade" id="group-fetcher" role="tabpanel">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title"><i class="fas fa-users"></i> Messenger Group UID Fetcher</h5>
+                        <p class="text-muted">Get all your Messenger group UIDs for automation</p>
+                        <form id="group-form">
+                            <div class="mb-3">
+                                <label class="form-label">Access Token</label>
+                                <input type="text" id="group-token" class="form-control" placeholder="Enter access token" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">
+                                <i class="fas fa-search"></i> Fetch Groups
+                            </button>
+                        </form>
+                        <div id="group-result" class="mt-3"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Convo Loader -->
+            <div class="tab-pane fade" id="convo-loader" role="tabpanel">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title"><i class="fas fa-comments"></i> Multi Convo Loader</h5>
+                        <p class="text-muted">Send automated messages to conversations</p>
+                        <form id="convo-form">
+                            <div class="mb-3">
+                                <label class="form-label">Conversation UID</label>
+                                <input type="text" id="convo-uid" class="form-control" placeholder="Enter conversation UID" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Hater Name</label>
+                                <input type="text" id="convo-name" class="form-control" placeholder="Enter your name" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Time Interval (seconds)</label>
+                                <input type="number" id="convo-time" class="form-control" placeholder="Time between messages" min="1" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Duration (days)</label>
+                                <select id="convo-duration" class="form-control">
+                                    <option value="7">7 Days</option>
+                                    <option value="15">15 Days</option>
+                                    <option value="30">30 Days</option>
+                                    <option value="100">100 Days</option>
+                                    <option value="200">200 Days</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Token File (.txt)</label>
+                                <input type="file" id="convo-tokens" class="form-control" accept=".txt" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Messages File (.txt)</label>
+                                <input type="file" id="convo-messages" class="form-control" accept=".txt" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">
+                                <i class="fas fa-play"></i> Start Convo Loader
+                            </button>
+                        </form>
+                        <div id="convo-result" class="mt-3"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Post Loader -->
+            <div class="tab-pane fade" id="post-loader" role="tabpanel">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title"><i class="fas fa-paper-plane"></i> Post Commenter</h5>
+                        <p class="text-muted">Automatically comment on Facebook posts</p>
+                        <form id="post-comment-form">
+                            <div class="mb-3">
+                                <label class="form-label">Post ID</label>
+                                <input type="text" id="post-id" class="form-control" placeholder="Enter Facebook post ID" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Hater Name</label>
+                                <input type="text" id="comment-name" class="form-control" placeholder="Enter your name" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Speed (minimum 20 seconds)</label>
+                                <input type="number" id="comment-speed" class="form-control" placeholder="Time between comments" min="20" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Duration (days)</label>
+                                <select id="comment-duration" class="form-control">
+                                    <option value="7">7 Days</option>
+                                    <option value="15">15 Days</option>
+                                    <option value="30">30 Days</option>
+                                    <option value="100">100 Days</option>
+                                    <option value="200">200 Days</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Tokens File (.txt)</label>
+                                <input type="file" id="comment-tokens" class="form-control" accept=".txt" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Comments File (.txt)</label>
+                                <input type="file" id="comment-file" class="form-control" accept=".txt" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">
+                                <i class="fas fa-play"></i> Start Post Loader
+                            </button>
+                        </form>
+                        <div id="comment-result" class="mt-3"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Response Terminal -->
+        <div class="card mt-4">
+            <div class="card-header">
+                <i class="fas fa-terminal"></i> Response Terminal
+            </div>
+            <div class="card-body">
+                <div id="terminal" class="terminal"></div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="row">
+                <div class="col-md-4">
+                    <h6><i class="fas fa-chart-line"></i> Statistics</h6>
+                    <p>Total Visitors: <span class="stat-number" id="footer-visitors">1247</span></p>
+                    <p>Uptime: <span class="stat-number" id="footer-uptime">365</span> Days</p>
+                </div>
+                <div class="col-md-4">
+                    <h6><i class="fas fa-user-shield"></i> Admin</h6>
+                    <button class="btn btn-secondary btn-sm" onclick="openAdminPanel()">
+                        <i class="fas fa-cog"></i> Admin Panel
+                    </button>
+                </div>
+                <div class="col-md-4">
+                    <h6><i class="fas fa-phone"></i> Contact</h6>
+                    <a href="https://wa.me/+923243037456" class="btn btn-success btn-sm">
+                        <i class="fab fa-whatsapp"></i> WhatsApp
+                    </a>
+                    <a href="https://www.facebook.com/muddassir.OP" class="btn btn-info btn-sm">
+                        <i class="fab fa-facebook"></i> Facebook
+                    </a>
+                </div>
+            </div>
+            <hr style="border-color: #ff0080;">
+            <p>&copy; 2025 Coded By Muddassir - ALWAYS ON FIRE 🔥</p>
+        </footer>
+    </div>
+
+    <!-- Admin Panel Modal -->
+    <div class="modal fade" id="adminModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content admin-modal">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-shield-alt"></i> Admin Control Panel</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="admin-form">
+                        <div class="mb-3">
+                            <label class="form-label">Admin Key</label>
+                            <input type="password" id="admin-key" class="form-control" placeholder="Enter admin key" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">System Status</label>
+                            <select id="system-status" class="form-select">
+                                <option value="approved">✅ APPROVE (Turn ON)</option>
+                                <option value="denied">❌ DENY (Turn OFF)</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-warning w-100">
+                            <i class="fas fa-save"></i> Update System Status
+                        </button>
+                    </form>
+                    <div id="admin-result" class="mt-3"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Access Denied Modal -->
+    <div class="modal fade" id="deniedModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content denied-modal">
+                <div class="modal-body text-center">
+                    <div class="mb-4">
+                        <i class="fas fa-ban denied-icon"></i>
+                    </div>
+                    <h2 class="text-danger mb-4">ACCESS DENIED</h2>
+                    <p class="lead mb-4">This tool is currently offline for maintenance.</p>
+                    <p class="text-muted mb-4">Please contact the administrator for access.</p>
+                    <div>
+                        <a href="https://wa.me/+923243037456" class="btn btn-success me-3">
+                            <i class="fab fa-whatsapp"></i> Contact Admin
+                        </a>
+                        <a href="https://www.facebook.com/muddassir.OP" class="btn btn-info">
+                            <i class="fab fa-facebook"></i> Facebook
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
